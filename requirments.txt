@@ -1,2 +1,8 @@
 numpy
 torch
+matplotlib
+pandas
+scikit-learn
+pytorch-lightning
+pytorch-ignite
+pytorch-optimizers

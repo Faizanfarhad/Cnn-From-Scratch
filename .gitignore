@@ -1,0 +1,6 @@
+time_series/
+from_scratch/simpleTesting
+pytorch_reference/
+**_pycache__
+codetags.py
+from_scratch/data/

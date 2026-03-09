@@ -1,7 +1,5 @@
 import torch 
 import torch.nn as nn
-import torch.nn.functional as f
-
 
 class CNN(nn.Module):
     def __init__(self,in_channels:int,out_channels:int,stride=(1,1),filters=(3,3),bias=False,device='cpu'):
@@ -53,13 +51,21 @@ class CNN(nn.Module):
             * why in_channels? :  no.of input channels kernel is needed beacuse (one kernel for each channels) 
             * why out_channels? : no. out input channels (one kernel for each no.of channels)(for capturing more hidden pattern)
         '''
-        k = torch.randint(low=-1,high=1,size=(self.out_channels,self.color_channels,self.filters_num[0],self.filters_num[1]),device=self.device)
-        k = torch.tensor(k,dtype=torch.float32,requires_grad=True,device=self.device)
+        k = torch.empty(
+            self.out_channels,
+            self.color_channels,
+            self.filters_num[0],
+            self.filters_num[1],
+            device=self.device,
+            dtype=torch.float32,
+            requires_grad=True,
+        )
+        nn.init.kaiming_normal_(k,mode='fan_in',nonlinearity='relu')
         return k
 
     def bias_(self):
-        b = torch.randint(low=-1,high=1,size=(self.out_channels,),device=self.device)
-        b = torch.tensor(b,dtype=torch.float32,requires_grad=True,device=self.device)
+        b = torch.zeros(self.out_channels,device=self.device,dtype=torch.float32,requires_grad=True)
+        nn.init.zeros_(b)
         return b
     
     def calc_featuremap(self,img):
